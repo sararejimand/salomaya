@@ -103,18 +103,28 @@ document.addEventListener('DOMContentLoaded', () => {
       })
       .then((missions) => {
         missionsGrid.innerHTML = missions
-          .map(
-            (mission) => `
-            <article class="transmission-card">
-              <div class="transmission-meta">
-                <span class="badge-tag">${mission.phase}</span>
-                <time datetime="${mission.datetime}">${mission.date}</time>
-              </div>
-              <h3>${mission.titre}</h3>
-              <p>${mission.description}</p>
-            </article>
-          `
-          )
+          .map((mission) => {
+            let formattedDateTime = mission.datetime || '';
+            if (mission.datetime && mission.datetime.includes(' ')) {
+              const [datePart, timePart] = mission.datetime.split(' ');
+              const [year, month, day] = datePart.split('-');
+              if (year && month && day) {
+                formattedDateTime = `${day}/${month}/${year} • ${timePart}`;
+              }
+            }
+
+            return `
+              <article class="transmission-card">
+                <div class="transmission-meta">
+                  <span class="badge-tag">${mission.phase}</span>
+                  <span class="mission-status">${mission.date}</span>
+                </div>
+                <time class="mission-datetime" datetime="${mission.datetime}">${formattedDateTime}</time>
+                <h3>${mission.titre}</h3>
+                <p>${mission.description}</p>
+              </article>
+            `;
+          })
           .join('');
       })
       .catch((error) => {
