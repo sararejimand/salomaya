@@ -1,17 +1,3 @@
-/* ==========================================================================
-   CHARTE GRAPHIQUE SALOMAYA (SOC-01) — CELLULE DE COMMUNICATION AURORA (CCA)
-   Palette officielle :
-   - Rouge Écarlate / Accent lumineux : #AE2831
-   - Rouge Carmin profond            : #810E13
-   - Bordeaux Nébuleuse              : #640D15
-   - Lie-de-vin Sombre               : #38050E
-   - Abysse Spatial (Fond principal) : #260903
-   Typographies :
-   - Titres : 'a-Space', 'Orbitron', sans-serif (interlignage & crénage aérés)
-   - Corps  : 'Space Grotesk', sans-serif
-   ========================================================================== */
-
-/* Si vous disposez du fichier local a-Space (.woff2/.ttf), placez-le dans /assets/fonts/ */
 @font-face {
   font-family: 'a-Space';
   src: local('a-Space'), local('A-Space Regular'), url('../assets/fonts/a-Space-Regular.woff2') format('woff2');
