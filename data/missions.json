@@ -1,26 +1,10 @@
 [
   {
     "id": "phase-01",
-    "phase": "PHASE 01 • DÉPLOIEMENT",
-    "date": "03 DÉC. 2026",
+    "phase": "Faible",
+    "date": "en cours",
     "datetime": "2026-12-03",
-    "titre": "Activation du relais de communication SALOMAYA",
-    "description": "Mise en service du centre de diffusion grand public. L’ensemble des canaux de télémétrie visuelle et éditoriale de la mission AURORA est désormais opérationnel."
-  },
-  {
-    "id": "phase-02",
-    "phase": "PHASE 02 • ORBITE",
-    "date": "EN COURS",
-    "datetime": "2026-12-03",
-    "titre": "Calibrage des capteurs et cartographie solaire",
-    "description": "L’équipage et les systèmes embarqués procèdent à l’alignement des instruments d’observation haute précision avant l’entrée dans la zone d’étude principale."
-  },
-  {
-    "id": "phase-03",
-    "phase": "PHASE 03 • PARTAGE",
-    "date": "À VENIR",
-    "datetime": "2026-12-04",
-    "titre": "Premier bulletin public & galerie d’observation",
-    "description": "Publication des premières captures spectrales commentées par nos analystes pour permettre à chacun de suivre l’évolution de la mission pas à pas."
+    "titre": "Défaillance du capteur thermique primaire",
+    "description": "Bascule sur capteur redondant effectuée. Diagnostic et réparation en cours par l'équipage (durée estimée : 4h). Impact mission négligeable."
   }
 ]
