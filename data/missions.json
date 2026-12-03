@@ -6,5 +6,14 @@
     "datetime": "2026-12-03 11:01",
     "titre": "Défaillance du capteur thermique primaire",
     "description": "Bascule sur capteur redondant effectuée. Diagnostic et réparation en cours par l'équipage (durée estimée : 4h). Impact mission négligeable."
+  },
+
+  {
+    "id": "phase-02",
+    "phase": "Modéré",
+    "date": "en cours",
+    "datetime": "2026-12-03 13:01",
+    "titre": "Message personnel viral",
+    "description": "Un message personnel et bouleversant d’une astronaute, partagé avec ses parents après deux années loin de la Terre, a suscité une vive émotion sur les réseaux sociaux. Très largement salué par le public, ce témoignage met en lumière la dimension humaine de la mission, entre éloignement, attachement familial et émerveillement face à l’exploration spatiale."
   }
 ]
