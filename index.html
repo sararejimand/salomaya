@@ -59,6 +59,7 @@
           <li><a href="#mission" class="nav-link">Mission AURORA</a></li>
           <li><a href="#apropos" class="nav-link">À propos de la cellule</a></li>
           <li><a href="#transmissions" class="nav-link">Transmissions</a></li>
+          <li><a href="#galerie" class="nav-link">Galerie</a></li>
         </ul>
       </nav>
     </div>
@@ -175,6 +176,79 @@
       </div>
     </section>
   </main>
+
+  <!-- SECTION GALERIE PHOTO -->
+    <section class="gallery-section" id="galerie">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-kicker">OBSERVATION ORBITALE • KEPLER-452C</span>
+          <h2 class="section-title glitch-text" data-glitch="Galerie Kepler-452c">Galerie <span class="text-accent">Kepler-452c</span></h2>
+          <p class="section-lead">
+            Premières captures et rendus visuels de l’exoplanète Kepler-452c réalisés par l’équipe SALOMAYA. Cliquez sur un visuel pour l’agrandir.
+          </p>
+        </div>
+
+        <div class="gallery-grid" id="galleryGrid">
+          <article class="gallery-card" tabindex="0" data-title="À l'approche d'un monde inconnu" data-location="Secteur Kepler-452c — Orbite basse" data-date="03 déc. 2026" data-astronaut="E.RIPLEY">
+            <div class="gallery-media">
+              <img src="assets/photo1.svg" alt="Horizon de Kepler-452c" loading="lazy" />
+              <span class="gallery-badge">VISUEL 01</span>
+            </div>
+            <figcaption class="gallery-caption">
+              <h3>À l'approche d'un monde inconnu</h3>
+              <ul class="gallery-meta">
+                <li><strong>Lieu :</strong> Kepler-452c, Orbite basse</li>
+                <li><strong>Date :</strong> 03 déc. 2026</li>
+                <li><strong>Astronaute :</strong> E.RIPLEY</li>
+              </ul>
+            </figcaption>
+          </article>
+
+          <article class="gallery-card" tabindex="0" data-title="L'aube d'un nouveau monde" data-location="Kepler-452c, Orbite basse" data-date="03 déc. 2026" data-astronaut="E.SILVA">
+            <div class="gallery-media">
+              <img src="assets/photo2.svg" alt="Horizon de Kepler-452c" loading="lazy" />
+              <span class="gallery-badge">VISUEL 02</span>
+            </div>
+            <figcaption class="gallery-caption">
+              <h3>L'aube d'un nouveau monde</h3>
+              <ul class="gallery-meta">
+                <li><strong>Lieu :</strong> Kepler-452c, Orbite basse</li>
+                <li><strong>Date :</strong> 03 déc. 2026</li>
+                <li><strong>Astronaute :</strong> E.SILVA </li>
+              </ul>
+            </figcaption>
+          </article>
+
+          <article class="gallery-card" tabindex="0" data-title="Sous le soleil" data-location="Kepler-452c, Orbite basse" data-date="03 déc. 2026" data-astronaut="S.PATEL">
+            <div class="gallery-media">
+              <img src="assets/photo3.svg" alt="Horizon de Kepler-452c" loading="lazy" />
+              <span class="gallery-badge">VISUEL 03</span>
+            </div>
+            <figcaption class="gallery-caption">
+              <h3>Sous le soleil</h3>
+              <ul class="gallery-meta">
+                <li><strong>Lieu :</strong> Kepler-452c, Orbite basse</li>
+                <li><strong>Date :</strong> 03 déc. 2026</li>
+                <li><strong>Astronaute :</strong> S.PATEL</li>
+              </ul>
+            </figcaption>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- LIGHTBOX GALERIE -->
+    <div class="lightbox" id="galleryLightbox" role="dialog" aria-modal="true" aria-labelledby="lightboxTitle" hidden>
+      <div class="lightbox-backdrop" id="lightboxBackdrop"></div>
+      <div class="lightbox-panel">
+        <button type="button" class="lightbox-close" id="lightboxClose" aria-label="Fermer l’aperçu">&times;</button>
+        <img id="lightboxImg" src="" alt="" />
+        <div class="lightbox-info">
+          <h3 id="lightboxTitle"></h3>
+          <p id="lightboxMeta"></p>
+        </div>
+      </div>
+    </div>
 
   <!-- FOOTER AVEC CRÉDITS -->
   <footer class="site-footer">

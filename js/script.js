@@ -220,4 +220,46 @@ document.addEventListener('DOMContentLoaded', () => {
   // Initialisation selon la classe présente sur <body>
   updateDegradedUI(document.body.classList.contains('degraded-mode'));
   
+  // 6. Lightbox
+  const lightbox = document.getElementById('galleryLightbox');
+  const lightboxImg = document.getElementById('lightboxImg');
+  const lightboxTitle = document.getElementById('lightboxTitle');
+  const lightboxMeta = document.getElementById('lightboxMeta');
+  const lightboxClose = document.getElementById('lightboxClose');
+  const lightboxBackdrop = document.getElementById('lightboxBackdrop');
+
+  function openLightbox(card) {
+    if (!lightbox || !card) return;
+    const img = card.querySelector('img');
+    lightboxImg.src = img ? img.src : '';
+    lightboxImg.alt = img ? img.alt : '';
+    lightboxTitle.textContent = card.dataset.title || '';
+    lightboxMeta.textContent = `Lieu : ${card.dataset.location || ''} • Date : ${card.dataset.date || ''} • Astronaute : ${card.dataset.astronaut || ''}`;
+    lightbox.hidden = false;
+  }
+
+  function closeLightbox() {
+    if (!lightbox) return;
+    lightbox.hidden = true;
+    lightboxImg.src = '';
+  }
+
+  document.querySelectorAll('.gallery-card').forEach((card) => {
+    card.addEventListener('click', () => openLightbox(card));
+    card.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter' || e.key === ' ') {
+        e.preventDefault();
+        openLightbox(card);
+      }
+    });
+  });
+
+  if (lightboxClose) lightboxClose.addEventListener('click', closeLightbox);
+  if (lightboxBackdrop) lightboxBackdrop.addEventListener('click', closeLightbox);
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && lightbox && !lightbox.hidden) {
+      closeLightbox();
+    }
+  });
+
 });
