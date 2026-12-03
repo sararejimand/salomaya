@@ -89,4 +89,38 @@ document.addEventListener('DOMContentLoaded', () => {
       emailInput.value = '';
     });
   }
+
+  // 4. Chargement dynamique des missions depuis data/missions.json
+  const missionsGrid = document.getElementById('missionsGrid');
+
+  if (missionsGrid) {
+    fetch('data/missions.json')
+      .then((response) => {
+        if (!response.ok) {
+          throw new Error('Erreur lors du chargement de missions.json');
+        }
+        return response.json();
+      })
+      .then((missions) => {
+        missionsGrid.innerHTML = missions
+          .map(
+            (mission) => `
+            <article class="transmission-card">
+              <div class="transmission-meta">
+                <span class="badge-tag">${mission.phase}</span>
+                <time datetime="${mission.datetime}">${mission.date}</time>
+              </div>
+              <h3>${mission.titre}</h3>
+              <p>${mission.description}</p>
+            </article>
+          `
+          )
+          .join('');
+      })
+      .catch((error) => {
+        console.error(error);
+        missionsGrid.innerHTML =
+          '<p>Impossible de charger les transmissions pour le moment.</p>';
+      });
+  }
 });
