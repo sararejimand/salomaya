@@ -133,4 +133,91 @@ document.addEventListener('DOMContentLoaded', () => {
           '<p>Impossible de charger les transmissions pour le moment.</p>';
       });
   }
+
+  // 5. Gestion du Mode Dégradé (Tempête solaire EVT04-C) & texte corrompu temporaire
+  const toggleBtn = document.getElementById('degradedToggleBtn');
+  const alertMessage = document.getElementById('solarAlertMessage');
+  const hudTop = document.querySelector('.hud-top');
+  let corruptionTimer = null;
+
+  function scrambleString(str) {
+    const glitchChars = '#%&@*!?/\\01';
+    return str
+      .split('')
+      .map((char) => {
+        if (char === ' ' || Math.random() > 0.22) return char;
+        return glitchChars[Math.floor(Math.random() * glitchChars.length)];
+      })
+      .join('');
+  }
+
+  function startCorruptionEffect() {
+    stopCorruptionEffect();
+    corruptionTimer = setInterval(() => {
+      if (!document.body.classList.contains('degraded-mode')) return;
+
+      const targets = document.querySelectorAll('.transmission-card h3, .pillar-card h3, .hud-badge');
+      if (!targets.length) return;
+
+      const target = targets[Math.floor(Math.random() * targets.length)];
+      if (target.dataset.corrupting === 'true') return;
+
+      const originalText = target.textContent;
+      target.dataset.corrupting = 'true';
+      target.classList.add('corrupted-flash');
+      target.textContent = scrambleString(originalText);
+
+      // Rétablit immédiatement le vrai texte après 260 ms pour garantir la lisibilité
+      setTimeout(() => {
+        target.textContent = originalText;
+        target.classList.remove('corrupted-flash');
+        delete target.dataset.corrupting;
+      }, 260);
+    }, 2800);
+  }
+
+  function stopCorruptionEffect() {
+    if (corruptionTimer) {
+      clearInterval(corruptionTimer);
+      corruptionTimer = null;
+    }
+  }
+
+  function updateDegradedUI(isDegraded) {
+    document.body.classList.toggle('degraded-mode', isDegraded);
+
+    if (toggleBtn) {
+      toggleBtn.setAttribute('aria-pressed', String(isDegraded));
+      toggleBtn.textContent = isDegraded
+        ? 'Rétablir liaison normale'
+        : 'Simuler tempête solaire';
+    }
+
+    if (alertMessage) {
+      alertMessage.textContent = isDegraded
+        ? 'ALERTE CCA — SECONDE TEMPÊTE SOLAIRE DE GRANDE AMPLEUR • COMMUNICATIONS DÉGRADÉES • PROTOCOLE COM-DEGRAD ACTIF'
+        : 'STATUT CCA — LIAISON ORBITALE NOMINALE • COMMUNICATIONS STABILISÉES';
+    }
+
+    if (hudTop) {
+      hudTop.textContent = isDegraded ? 'SIGNAL : DÉGRADÉ (42%)' : 'SIGNAL : OPTIMAL';
+    }
+
+    if (isDegraded) {
+      startCorruptionEffect();
+    } else {
+      stopCorruptionEffect();
+    }
+  }
+
+  if (toggleBtn) {
+    toggleBtn.addEventListener('click', () => {
+      const nextState = !document.body.classList.contains('degraded-mode');
+      updateDegradedUI(nextState);
+    });
+  }
+
+  // Initialisation selon la classe présente sur <body>
+  updateDegradedUI(document.body.classList.contains('degraded-mode'));
+  
 });
