@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="SALOMAYA — Cellule de Communication AURORA (CCA). Suivez la mission spatiale AURORA en temps réel : communiqués, télémétrie et actualités grand public." />
+  <title>SALOMAYA | Cellule de Communication AURORA (CCA)</title>
+
+  <!-- Google Fonts : Space Grotesk + Orbitron (substitut web fidèle à a-Space si le fichier local n'est pas chargé) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <link rel="icon" type="image/svg+xml" href="assets/symbole-salomaya.svg" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <!-- Fond étoilé dynamique -->
+  <canvas id="starfield" aria-hidden="true"></canvas>
+  <div class="cosmic-glow" aria-hidden="true"></div>
+
+  <!-- HEADER & NAVIGATION -->
+  <header class="site-header" id="top">
+    <div class="container header-inner">
+      <a href="#top" class="brand" aria-label="Accueil SALOMAYA - Cellule de Communication AURORA">
+        <img src="assets/symbole-salomaya.svg" alt="Emblème Salomaya" class="brand-symbol" />
+        <div class="brand-text">
+          <span class="brand-name">SALOMAYA</span>
+          <span class="brand-sub">CELLULE DE COMMUNICATION AURORA</span>
+        </div>
+      </a>
+
+      <button class="nav-toggle" id="navToggle" aria-expanded="false" aria-controls="mainNav" aria-label="Ouvrir le menu">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+
+      <nav class="main-nav" id="mainNav" aria-label="Navigation principale">
+        <ul>
+          <li><a href="#mission" class="nav-link">Mission AURORA</a></li>
+          <li><a href="#apropos" class="nav-link">À propos de la cellule</a></li>
+          <li><a href="#transmissions" class="nav-link">Transmissions</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- SECTION HÉRO : PRÉSENTATION DE LA MISSION AURORA -->
+    <section class="hero" id="mission">
+      <div class="container hero-grid">
+        <div class="hero-content">
+          <div class="status-pill">
+            <span class="pulse-dot"></span>
+            <span>LIAISON ORBITALE ACTIVE • MISSION AURORA</span>
+          </div>
+
+          <h1 class="hero-title">
+            Explorer l’horizon <span class="text-accent">AURORA</span>, relier la Terre aux étoiles.
+          </h1>
+
+          <p class="hero-description">
+            Bienvenue sur le portail officiel de <strong>SALOMAYA</strong>, la Cellule de Communication AURORA (CCA). 
+            Notre rôle : traduire les avancées scientifiques, les étapes de vol et les découvertes de la mission spatiale AURORA en récits clairs, accessibles et immersifs pour le grand public.
+          </p>
+
+          <div class="hero-actions">
+            <a href="#transmissions" class="btn btn-primary">Suivre la mission</a>
+            <a href="#apropos" class="btn btn-secondary">Découvrir la cellule</a>
+          </div>
+
+        </div>
+
+        <!-- Visuel Orbital Interactif -->
+        <div class="hero-visual" aria-hidden="true">
+          <div class="orbital-stage">
+            <div class="orbit-ring ring-outer"></div>
+            <div class="orbit-ring ring-middle"></div>
+            <div class="orbit-ring ring-inner"></div>
+            <img src="assets/etoile-salomaya.svg" alt="" class="sparkle sparkle-1" />
+            <img src="assets/etoile-salomaya.svg" alt="" class="sparkle sparkle-2" />
+            <div class="planet-core">
+              <img src="assets/symbole-salomaya.svg" alt="Emblème orbital Salomaya" />
+            </div>
+            <div class="hud-badge hud-top">SIGNAL : OPTIMAL</div>
+            <div class="hud-badge hud-bottom">SECTEUR : AURORA</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION À PROPOS DE LA CELLULE SALOMAYA -->
+    <section class="about-section" id="apropos">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-kicker">IDENTITÉ & MANDAT</span>
+          <h2 class="section-title">À propos de la cellule <span class="text-accent">SALOMAYA</span></h2>
+          <p class="section-lead">
+            Au cœur du programme AURORA, notre cellule assure le pont stratégique et pédagogique entre les équipes techniques en orbite et les citoyens sur Terre.
+          </p>
+        </div>
+
+        <div class="pillars-grid">
+          <article class="pillar-card">
+            <div class="pillar-header">
+              <span class="pillar-index">01</span>
+              <img src="assets/etoile-salomaya.svg" alt="" class="pillar-star" aria-hidden="true" />
+            </div>
+            <h3>Vulgarisation Scientifique</h3>
+            <p>
+              Transformer les données brutes de télémétrie et les objectifs astrophysiques d’AURORA en contenus compréhensibles, rigoureux et captivants pour tous les publics.
+            </p>
+          </article>
+
+          <article class="pillar-card">
+            <div class="pillar-header">
+              <span class="pillar-index">02</span>
+              <img src="assets/etoile-salomaya.svg" alt="" class="pillar-star" aria-hidden="true" />
+            </div>
+            <h3>Diffusion & Médias</h3>
+            <p>
+              Piloter les journaux de bord, les bulletins d’alerte mission et les supports visuels officiels afin d’offrir une couverture continue des phases clés du vol.
+            </p>
+          </article>
+
+          <article class="pillar-card">
+            <div class="pillar-header">
+              <span class="pillar-index">03</span>
+              <img src="assets/etoile-salomaya.svg" alt="" class="pillar-star" aria-hidden="true" />
+            </div>
+            <h3>Lien Citoyen & Éducation</h3>
+            <p>
+              Fédérer la communauté qui suit AURORA, répondre aux interrogations du public et inspirer les futures générations d’explorateurs et de chercheurs.
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION JOURNAL DE BORD / TRANSMISSIONS -->
+    <section class="transmissions-section" id="transmissions">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-kicker">JOURNAL DE BORD</span>
+          <h2 class="section-title">Dernières <span class="text-accent">Transmissions</span></h2>
+          <p class="section-lead">
+            Suivez l’avancement officiel de la mission AURORA validé par la cellule SALOMAYA.
+          </p>
+        </div>
+
+        <div class="timeline-grid">
+          <article class="transmission-card">
+            <div class="transmission-meta">
+              <span class="badge-tag">PHASE 01 • DÉPLOIEMENT</span>
+              <time datetime="2026-12-03">03 DÉC. 2026</time>
+            </div>
+            <h3>Activation du relais de communication SALOMAYA</h3>
+            <p>
+              Mise en service du centre de diffusion grand public. L’ensemble des canaux de télémétrie visuelle et éditoriale de la mission AURORA est désormais opérationnel.
+            </p>
+          </article>
+
+          <article class="transmission-card">
+            <div class="transmission-meta">
+              <span class="badge-tag">PHASE 02 • ORBITE</span>
+              <time datetime="2026-12-03">EN COURS</time>
+            </div>
+            <h3>Calibrage des capteurs et cartographie solaire</h3>
+            <p>
+              L’équipage et les systèmes embarqués procèdent à l’alignement des instruments d’observation haute précision avant l’entrée dans la zone d’étude principale.
+            </p>
+          </article>
+
+          <article class="transmission-card">
+            <div class="transmission-meta">
+              <span class="badge-tag">PHASE 03 • PARTAGE</span>
+              <time datetime="2026-12-04">À VENIR</time>
+            </div>
+            <h3>Premier bulletin public & galerie d’observation</h3>
+            <p>
+              Publication des premières captures spectrales commentées par nos analystes pour permettre à chacun de suivre l’évolution de la mission pas à pas.
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+  <!-- FOOTER AVEC CRÉDITS -->
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div class="footer-brand">
+        <img src="assets/logo-salomaya.svg" alt="Logo SALOMAYA" class="footer-logo" />
+        <p>
+          Cellule de Communication AURORA (CCA) — Informer, transmettre et rapprocher le grand public de l’exploration spatiale.
+        </p>
+      </div>
+
+      <div class="footer-links">
+        <h4>Navigation</h4>
+        <ul>
+          <li><a href="#mission">Mission AURORA</a></li>
+          <li><a href="#apropos">À propos de la cellule</a></li>
+          <li><a href="#transmissions">Transmissions</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-credits">
+        <h4>Crédits & Identité</h4>
+        <p>Conception & Direction Créative : <strong>Groupe SALOMAYA</strong></p>
+        <p class="copyright">© 2026 SALOMAYA — Cellule de Communication AURORA. Tous droits réservés.</p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/script.js"></script>
+</body>
+</html>
