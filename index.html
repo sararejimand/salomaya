@@ -188,51 +188,61 @@
           </p>
         </div>
 
-        <div class="gallery-grid" id="galleryGrid">
-          <article class="gallery-card" tabindex="0" data-title="À l'approche d'un monde inconnu" data-location="Secteur Kepler-452c — Orbite basse" data-date="03 déc. 2026" data-astronaut="E.RIPLEY">
-            <div class="gallery-media">
-              <img src="assets/photo1.svg" alt="Horizon de Kepler-452c" loading="lazy" />
-              <span class="gallery-badge">VISUEL 01</span>
-            </div>
-            <figcaption class="gallery-caption">
-              <h3>À l'approche d'un monde inconnu</h3>
-              <ul class="gallery-meta">
-                <li><strong>Lieu :</strong> Kepler-452c, Orbite basse</li>
-                <li><strong>Date :</strong> 03 déc. 2026</li>
-                <li><strong>Astronaute :</strong> E.RIPLEY</li>
-              </ul>
-            </figcaption>
-          </article>
+        <div class="slider-wrapper" id="gallerySlider">
+          <div class="slider-viewport">
+            <div class="slider-track" id="sliderTrack">
+              <article class="gallery-card" tabindex="0" data-title="À l'approche d'un monde inconnu" data-location="Secteur Kepler-452c — Orbite basse" data-date="03 déc. 2026" data-astronaut="E.RIPLEY">
+                <div class="gallery-media">
+                  <img src="assets/photo1.svg" alt="Horizon de Kepler-452c" loading="lazy" />
+                  <span class="gallery-badge">VISUEL 01</span>
+                </div>
+                <figcaption class="gallery-caption">
+                  <h3>À l'approche d'un monde inconnu</h3>
+                  <ul class="gallery-meta">
+                    <li><strong>Lieu :</strong> Kepler-452c, Orbite basse</li>
+                    <li><strong>Date :</strong> 03 déc. 2026</li>
+                    <li><strong>Astronaute :</strong> E.RIPLEY</li>
+                  </ul>
+                </figcaption>
+              </article>
 
-          <article class="gallery-card" tabindex="0" data-title="L'aube d'un nouveau monde" data-location="Kepler-452c, Orbite basse" data-date="03 déc. 2026" data-astronaut="E.SILVA">
-            <div class="gallery-media">
-              <img src="assets/photo2.svg" alt="Horizon de Kepler-452c" loading="lazy" />
-              <span class="gallery-badge">VISUEL 02</span>
-            </div>
-            <figcaption class="gallery-caption">
-              <h3>L'aube d'un nouveau monde</h3>
-              <ul class="gallery-meta">
-                <li><strong>Lieu :</strong> Kepler-452c, Orbite basse</li>
-                <li><strong>Date :</strong> 03 déc. 2026</li>
-                <li><strong>Astronaute :</strong> E.SILVA </li>
-              </ul>
-            </figcaption>
-          </article>
+              <article class="gallery-card" tabindex="0" data-title="L'aube d'un nouveau monde" data-location="Kepler-452c, Orbite basse" data-date="03 déc. 2026" data-astronaut="E.SILVA">
+                <div class="gallery-media">
+                  <img src="assets/photo2.svg" alt="Horizon de Kepler-452c" loading="lazy" />
+                  <span class="gallery-badge">VISUEL 02</span>
+                </div>
+                <figcaption class="gallery-caption">
+                  <h3>L'aube d'un nouveau monde</h3>
+                  <ul class="gallery-meta">
+                    <li><strong>Lieu :</strong> Kepler-452c, Orbite basse</li>
+                    <li><strong>Date :</strong> 03 déc. 2026</li>
+                    <li><strong>Astronaute :</strong> E.SILVA </li>
+                  </ul>
+                </figcaption>
+              </article>
 
-          <article class="gallery-card" tabindex="0" data-title="Sous le soleil" data-location="Kepler-452c, Orbite basse" data-date="03 déc. 2026" data-astronaut="S.PATEL">
-            <div class="gallery-media">
-              <img src="assets/photo3.svg" alt="Horizon de Kepler-452c" loading="lazy" />
-              <span class="gallery-badge">VISUEL 03</span>
+              <article class="gallery-card" tabindex="0" data-title="Sous le soleil" data-location="Kepler-452c, Orbite basse" data-date="03 déc. 2026" data-astronaut="S.PATEL">
+                <div class="gallery-media">
+                  <img src="assets/photo3.svg" alt="Horizon de Kepler-452c" loading="lazy" />
+                  <span class="gallery-badge">VISUEL 03</span>
+                </div>
+                <figcaption class="gallery-caption">
+                  <h3>Sous le soleil</h3>
+                  <ul class="gallery-meta">
+                    <li><strong>Lieu :</strong> Kepler-452c, Orbite basse</li>
+                    <li><strong>Date :</strong> 03 déc. 2026</li>
+                    <li><strong>Astronaute :</strong> S.PATEL</li>
+                  </ul>
+                </figcaption>
+              </article>
             </div>
-            <figcaption class="gallery-caption">
-              <h3>Sous le soleil</h3>
-              <ul class="gallery-meta">
-                <li><strong>Lieu :</strong> Kepler-452c, Orbite basse</li>
-                <li><strong>Date :</strong> 03 déc. 2026</li>
-                <li><strong>Astronaute :</strong> S.PATEL</li>
-              </ul>
-            </figcaption>
-          </article>
+          </div>
+
+          <div class="slider-controls">
+            <button type="button" class="slider-btn" id="sliderPrev" aria-label="Photo précédente">&larr; Précédent</button>
+            <div class="slider-dots" id="sliderDots" role="tablist" aria-label="Choisir une photo"></div>
+            <button type="button" class="slider-btn" id="sliderNext" aria-label="Photo suivante">Suivant &rarr;</button>
+          </div>
         </div>
       </div>
     </section>
@@ -242,7 +252,11 @@
       <div class="lightbox-backdrop" id="lightboxBackdrop"></div>
       <div class="lightbox-panel">
         <button type="button" class="lightbox-close" id="lightboxClose" aria-label="Fermer l’aperçu">&times;</button>
-        <img id="lightboxImg" src="" alt="" />
+        <div class="lightbox-stage">
+          <button type="button" class="lightbox-nav lightbox-prev" id="lightboxPrev" aria-label="Image précédente">&lsaquo;</button>
+          <img id="lightboxImg" src="" alt="" />
+          <button type="button" class="lightbox-nav lightbox-next" id="lightboxNext" aria-label="Image suivante">&rsaquo;</button>
+        </div>
         <div class="lightbox-info">
           <h3 id="lightboxTitle"></h3>
           <p id="lightboxMeta"></p>

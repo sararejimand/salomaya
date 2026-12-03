@@ -219,17 +219,106 @@ document.addEventListener('DOMContentLoaded', () => {
 
   // Initialisation selon la classe présente sur <body>
   updateDegradedUI(document.body.classList.contains('degraded-mode'));
-  
-  // 6. Lightbox
+
+  // 6. Slider Galerie & Lightbox
+  const sliderTrack = document.getElementById('sliderTrack');
+  const prevBtn = document.getElementById('sliderPrev');
+  const nextBtn = document.getElementById('sliderNext');
+  const dotsContainer = document.getElementById('sliderDots');
+  const cards = sliderTrack ? Array.from(sliderTrack.querySelectorAll('.gallery-card')) : [];
+
+  let currentIndex = 0;
+
+  function getVisibleCount() {
+    if (window.innerWidth <= 720) return 1;
+    if (window.innerWidth <= 960) return 2;
+    return 3;
+  }
+
+  function getMaxIndex() {
+    return Math.max(0, cards.length - getVisibleCount());
+  }
+
+  function renderDots() {
+    if (!dotsContainer) return;
+    const maxIdx = getMaxIndex();
+    dotsContainer.innerHTML = '';
+    for (let i = 0; i <= maxIdx; i++) {
+      const dot = document.createElement('button');
+      dot.type = 'button';
+      dot.className = 'slider-dot' + (i === currentIndex ? ' active' : '');
+      dot.setAttribute('aria-label', `Aller à la position ${i + 1}`);
+      dot.addEventListener('click', () => goToSlide(i));
+      dotsContainer.appendChild(dot);
+    }
+  }
+
+  function goToSlide(index) {
+    if (!sliderTrack || !cards.length) return;
+    const maxIdx = getMaxIndex();
+    currentIndex = Math.max(0, Math.min(index, maxIdx));
+
+    const cardWidth = cards[0].getBoundingClientRect().width;
+    const gap = parseFloat(getComputedStyle(sliderTrack).gap) || 0;
+    const offset = currentIndex * (cardWidth + gap);
+    sliderTrack.style.transform = `translateX(-${offset}px)`;
+
+    if (prevBtn) prevBtn.disabled = currentIndex === 0;
+    if (nextBtn) nextBtn.disabled = currentIndex >= maxIdx;
+
+    if (dotsContainer) {
+      Array.from(dotsContainer.children).forEach((dot, idx) => {
+        dot.classList.toggle('active', idx === currentIndex);
+      });
+    }
+  }
+
+  if (prevBtn) prevBtn.addEventListener('click', () => goToSlide(currentIndex - 1));
+  if (nextBtn) nextBtn.addEventListener('click', () => goToSlide(currentIndex + 1));
+
+  if (sliderTrack) {
+    let startX = 0;
+    let isDragging = false;
+
+    sliderTrack.addEventListener('pointerdown', (e) => {
+      startX = e.clientX;
+      isDragging = true;
+    });
+
+    window.addEventListener('pointerup', (e) => {
+      if (!isDragging) return;
+      isDragging = false;
+      const diff = e.clientX - startX;
+      if (Math.abs(diff) > 50) {
+        if (diff < 0) goToSlide(currentIndex + 1);
+        else goToSlide(currentIndex - 1);
+      }
+    });
+  }
+
+  window.addEventListener('resize', () => {
+    renderDots();
+    goToSlide(currentIndex);
+  });
+
+  renderDots();
+  goToSlide(0);
+
+  // Lightbox
   const lightbox = document.getElementById('galleryLightbox');
   const lightboxImg = document.getElementById('lightboxImg');
   const lightboxTitle = document.getElementById('lightboxTitle');
   const lightboxMeta = document.getElementById('lightboxMeta');
   const lightboxClose = document.getElementById('lightboxClose');
   const lightboxBackdrop = document.getElementById('lightboxBackdrop');
+  const lightboxPrev = document.getElementById('lightboxPrev');
+  const lightboxNext = document.getElementById('lightboxNext');
+  let activeCardIndex = 0;
 
-  function openLightbox(card) {
-    if (!lightbox || !card) return;
+  function openLightbox(index) {
+    if (!lightbox || !cards.length) return;
+    activeCardIndex = (index + cards.length) % cards.length;
+    const card = cards[activeCardIndex];
     const img = card.querySelector('img');
     lightboxImg.src = img ? img.src : '';
     lightboxImg.alt = img ? img.alt : '';
@@ -244,22 +333,25 @@ document.addEventListener('DOMContentLoaded', () => {
     lightboxImg.src = '';
   }
 
-  document.querySelectorAll('.gallery-card').forEach((card) => {
-    card.addEventListener('click', () => openLightbox(card));
+  cards.forEach((card, idx) => {
+    card.addEventListener('click', () => openLightbox(idx));
     card.addEventListener('keydown', (e) => {
       if (e.key === 'Enter' || e.key === ' ') {
         e.preventDefault();
-        openLightbox(card);
+        openLightbox(idx);
       }
     });
   });
 
+  if (lightboxPrev) lightboxPrev.addEventListener('click', () => openLightbox(activeCardIndex - 1));
+  if (lightboxNext) lightboxNext.addEventListener('click', () => openLightbox(activeCardIndex + 1));
   if (lightboxClose) lightboxClose.addEventListener('click', closeLightbox);
   if (lightboxBackdrop) lightboxBackdrop.addEventListener('click', closeLightbox);
-  document.addEventListener('keydown', (e) => {
-    if (e.key === 'Escape' && lightbox && !lightbox.hidden) {
-      closeLightbox();
-    }
-  });
 
+  document.addEventListener('keydown', (e) => {
+    if (!lightbox || lightbox.hidden) return;
+    if (e.key === 'Escape') closeLightbox();
+    if (e.key === 'ArrowLeft') openLightbox(activeCardIndex - 1);
+    if (e.key === 'ArrowRight') openLightbox(activeCardIndex + 1);
+  });
 });
