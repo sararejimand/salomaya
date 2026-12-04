@@ -354,6 +354,73 @@ document.addEventListener('DOMContentLoaded', () => {
     if (e.key === 'ArrowLeft') openLightbox(activeCardIndex - 1);
     if (e.key === 'ArrowRight') openLightbox(activeCardIndex + 1);
   });
+});
+
+
+
+//Carte interactive Eva
+  const poiData = {
+    1: {
+      cx: 65,
+      cy: 225,
+      title: 'Étape 01 — Déploiement module d’atterrissage (Point de départ)',
+      time: '10:30 UTC',
+      desc: 'Sortie du sas et vérification des combinaisons. Sol stable, visibilité nominale dans la vallée d’Aurelia.'
+    },
+    2: {
+      cx: 165,
+      cy: 185,
+      title: 'Étape 02 — Prélèvement formations stratifiées (Zone tampon)',
+      time: '10:36 UTC',
+      desc: 'Échantillonnage des roches stratifiées observées lors du survol basse altitude. Relevés spectroscopiques transmis.'
+    },
+    3: {
+      cx: 265,
+      cy: 140,
+      title: 'Étape 03 — Détection optique à 200 mètres',
+      time: '10:42 UTC',
+      desc: 'Identification d’un point de réflexion inhabituel non rocheux en direction du centre du secteur 7.'
+    },
+    4: {
+      cx: 365,
+      cy: 85,
+      title: 'Étape 04 — Formation cristalline (Position actuelle)',
+      time: '10:49 UTC',
+      desc: 'Observation directe par Lt. Laurent et Spc. Wong : structure translucide de ~3 mètres émettant une pulsation lumineuse faible et régulière.'
+    }
+  };
+
+  const mapPois = document.querySelectorAll('.map-poi');
+  const activeMarker = document.getElementById('activeMarker');
+  const poiTitle = document.getElementById('poiTitle');
+  const poiTime = document.getElementById('poiTime');
+  const poiDesc = document.getElementById('poiDesc');
+
+  mapPois.forEach((poi) => {
+    const selectPoi = () => {
+      const step = poi.dataset.step;
+      const info = poiData[step];
+      if (!info || !poiTitle) return;
+
+      poiTitle.textContent = info.title;
+      poiTime.textContent = info.time;
+      poiDesc.textContent = info.desc;
+
+      if (activeMarker) {
+        const dx = info.cx - 365;
+        const dy = info.cy - 85;
+        activeMarker.style.transform = `translate(${dx}px, ${dy}px)`;
+      }
+    };
+
+    poi.addEventListener('click', selectPoi);
+    poi.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter' || e.key === ' ') {
+        e.preventDefault();
+        selectPoi();
+      }
+    });
+  });
   
 // 7. Système d'alerte signal électromagnétique anormal
   const signalAlertBox = document.getElementById('signalAlertBox');

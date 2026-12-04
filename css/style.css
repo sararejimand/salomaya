@@ -1828,3 +1828,7 @@ body.degraded-mode .glitch-text {
     padding: 2rem 1.5rem;
   }
 }
+
+.map-poi:focus {
+  outline: none;
+}
