@@ -160,6 +160,84 @@
       </div>
     </section>
 
+    <!-- SECTION DERNIÈRE ALERTE -->
+    <section class="signal-alert-section" id="derniere-alerte" aria-labelledby="signalAlertTitle">
+      <div class="container">
+        <div class="signal-alert-box is-confidential" id="signalAlertBox" data-classification="confidential">
+          <div class="signal-alert-top">
+            <div class="signal-status-group">
+              <span class="signal-beacon" aria-hidden="true"></span>
+              <span class="signal-kicker">DERNIÈRE ALERTE • VEILLE ÉLECTROMAGNÉTIQUE</span>
+              <span class="classification-badge" id="signalClassificationBadge">CONFIDENTIEL</span>
+            </div>
+
+            <button type="button" class="signal-mode-btn" id="signalModeBtn" aria-pressed="false">
+              Passer en PUBLIC
+            </button>
+          </div>
+
+          <div class="signal-main-row">
+            <div class="signal-text-col">
+              <h2 class="signal-alert-title" id="signalAlertTitle">
+                Détection signal électromagnétique anormal
+              </h2>
+
+              <p class="signal-alert-summary" id="signalAlertSummary">
+                Émission électromagnétique atypique captée en provenance de la <strong>Vallée d'Aurelia (secteur 7)</strong>. Donnée maintenue sous accès restreint le temps de l'analyse spectrale.
+              </p>
+
+              <dl class="signal-specs">
+                <div class="signal-spec-item">
+                  <dt>Source</dt>
+                  <dd>Vallée d'Aurelia, secteur 7</dd>
+                </div>
+                <div class="signal-spec-item">
+                  <dt>Durée</dt>
+                  <dd>3 min 42s</dd>
+                </div>
+                <div class="signal-spec-item">
+                  <dt>Fréquence</dt>
+                  <dd>Non répertoriée dans les bases de données connues</dd>
+                </div>
+                <div class="signal-spec-item">
+                  <dt>Statut opérationnel</dt>
+                  <dd>Équipage informé</dd>
+                </div>
+              </dl>
+            </div>
+
+            <!-- Indicateur visuel animé d'activité électromagnétique anormale -->
+            <div class="signal-visualizer" aria-hidden="true">
+              <div class="wave-bars">
+                <span></span>
+                <span></span>
+                <span></span>
+                <span></span>
+                <span></span>
+                <span></span>
+                <span></span>
+              </div>
+              <span class="visualizer-label">ACTIVITÉ ANORMALE</span>
+            </div>
+          </div>
+
+          <div class="signal-updates-panel">
+            <h3 class="signal-updates-heading">Mises à jour à venir &amp; journal de veille</h3>
+            <ul class="signal-updates-list" id="signalUpdatesList">
+              <li>
+                <span class="update-time">04/12/2026 • 11:10</span>
+                <span class="update-text">Équipage informé. Classification maintenue en CONFIDENTIEL pendant la comparaison avec les bases de données connues.</span>
+              </li>
+              <li>
+                <span class="update-time">04/12/2026 • 10:45</span>
+                <span class="update-text">Fin d'acquisition du signal électromagnétique anormal (durée totale : 3 min 42s) — Source localisée : Vallée d'Aurelia, secteur 7.</span>
+              </li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
     <!-- SECTION JOURNAL DE BORD / TRANSMISSIONS -->
     <section class="transmissions-section" id="transmissions">
       <div class="container">

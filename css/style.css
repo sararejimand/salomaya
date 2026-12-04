@@ -1255,6 +1255,276 @@ body.degraded-mode .glitch-text {
   91% { opacity: 0.35; }
 }
 
+/* ==========================================================================
+   SECTION DERNIÈRE ALERTE — SIGNAL ÉLECTROMAGNÉTIQUE ANORMAL (EVT06-C)
+   ========================================================================== */
+.signal-alert-section {
+  padding: 2.5rem 0 1.5rem;
+}
+
+.signal-alert-box {
+  background: linear-gradient(155deg, rgba(100, 13, 21, 0.45) 0%, rgba(38, 9, 3, 0.94) 100%);
+  border: 1px solid var(--color-crimson-bright);
+  border-left: 5px solid var(--color-crimson-bright);
+  border-radius: var(--radius-lg);
+  padding: 2rem;
+  backdrop-filter: blur(10px);
+  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.35);
+  transition: border-color var(--transition), background var(--transition);
+}
+
+.signal-alert-box.is-public {
+  border-color: rgba(246, 239, 240, 0.45);
+  border-left-color: #4ade80;
+  background: linear-gradient(155deg, rgba(56, 5, 14, 0.65) 0%, rgba(38, 9, 3, 0.94) 100%);
+}
+
+.signal-alert-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  flex-wrap: wrap;
+  margin-bottom: 1.25rem;
+}
+
+.signal-status-group {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+}
+
+/* 1er indicateur visuel : balise pulsante */
+.signal-beacon {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: var(--color-crimson-bright);
+  box-shadow: 0 0 0 0 rgba(174, 40, 49, 0.85);
+  animation: anomalyPulse 1.6s infinite;
+}
+
+.signal-alert-box.is-public .signal-beacon {
+  background: #4ade80;
+  box-shadow: 0 0 0 0 rgba(74, 222, 128, 0.65);
+}
+
+@keyframes anomalyPulse {
+  0% {
+    transform: scale(0.95);
+    box-shadow: 0 0 0 0 rgba(174, 40, 49, 0.85);
+  }
+  70% {
+    transform: scale(1.15);
+    box-shadow: 0 0 0 11px rgba(174, 40, 49, 0);
+  }
+  100% {
+    transform: scale(0.95);
+    box-shadow: 0 0 0 0 rgba(174, 40, 49, 0);
+  }
+}
+
+.signal-kicker {
+  font-family: var(--font-display);
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  color: var(--color-text-secondary);
+}
+
+.classification-badge {
+  font-family: var(--font-display);
+  font-size: 0.72rem;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+  padding: 0.28rem 0.7rem;
+  border-radius: 4px;
+  background: rgba(174, 40, 49, 0.25);
+  border: 1px solid var(--color-crimson-bright);
+  color: var(--color-text-primary);
+}
+
+.signal-alert-box.is-public .classification-badge {
+  background: rgba(74, 222, 128, 0.14);
+  border-color: #4ade80;
+  color: #bbf7d0;
+}
+
+.signal-mode-btn {
+  background: rgba(38, 9, 3, 0.9);
+  color: var(--color-text-primary);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-sm);
+  padding: 0.5rem 1rem;
+  font-family: var(--font-body);
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: all var(--transition);
+}
+
+.signal-mode-btn:hover {
+  background: var(--color-crimson-bright);
+  border-color: var(--color-crimson-bright);
+}
+
+.signal-main-row {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 2rem;
+  align-items: center;
+  margin-bottom: 1.5rem;
+}
+
+.signal-alert-title {
+  font-size: clamp(1.2rem, 2.4vw, 1.65rem);
+  margin-bottom: 0.65rem;
+}
+
+.signal-alert-summary {
+  color: var(--color-text-secondary);
+  max-width: 68ch;
+  margin-bottom: 1.25rem;
+}
+
+/* Grille des 4 paramètres du signal */
+.signal-specs {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.85rem 1.5rem;
+  background: rgba(20, 4, 2, 0.55);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  padding: 1rem 1.25rem;
+}
+
+.signal-spec-item dt {
+  font-size: 0.72rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--color-crimson-bright);
+  margin-bottom: 0.2rem;
+}
+
+.signal-spec-item dd {
+  font-size: 0.92rem;
+  font-weight: 600;
+  color: var(--color-text-primary);
+}
+
+/* 2e indicateur visuel : spectre d'onde électromagnétique animé */
+.signal-visualizer {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.65rem;
+  padding: 1.25rem 1.5rem;
+  background: rgba(20, 4, 2, 0.65);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  min-width: 170px;
+}
+
+.wave-bars {
+  display: flex;
+  align-items: flex-end;
+  gap: 5px;
+  height: 46px;
+}
+
+.wave-bars span {
+  display: block;
+  width: 5px;
+  height: 14px;
+  border-radius: 3px;
+  background: var(--color-crimson-bright);
+  box-shadow: 0 0 10px rgba(174, 40, 49, 0.65);
+  animation: waveAnomaly 1.2s ease-in-out infinite;
+}
+
+.signal-alert-box.is-public .wave-bars span {
+  background: #4ade80;
+  box-shadow: 0 0 10px rgba(74, 222, 128, 0.45);
+}
+
+.wave-bars span:nth-child(1) { animation-delay: 0.0s; }
+.wave-bars span:nth-child(2) { animation-delay: 0.2s; }
+.wave-bars span:nth-child(3) { animation-delay: 0.45s; }
+.wave-bars span:nth-child(4) { animation-delay: 0.15s; }
+.wave-bars span:nth-child(5) { animation-delay: 0.55s; }
+.wave-bars span:nth-child(6) { animation-delay: 0.3s; }
+.wave-bars span:nth-child(7) { animation-delay: 0.1s; }
+
+@keyframes waveAnomaly {
+  0%, 100% { height: 10px; opacity: 0.5; }
+  35% { height: 44px; opacity: 1; }
+  65% { height: 22px; opacity: 0.8; }
+}
+
+.visualizer-label {
+  font-family: var(--font-display);
+  font-size: 0.66rem;
+  letter-spacing: 0.1em;
+  color: var(--color-text-secondary);
+}
+
+.signal-updates-panel {
+  border-top: 1px solid var(--color-border);
+  padding-top: 1.25rem;
+}
+
+.signal-updates-heading {
+  font-size: 0.85rem;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--color-text-muted);
+  margin-bottom: 0.85rem;
+}
+
+.signal-updates-list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+}
+
+.signal-updates-list li {
+  display: flex;
+  gap: 0.85rem;
+  flex-wrap: wrap;
+  font-size: 0.92rem;
+  color: var(--color-text-secondary);
+}
+
+.update-time {
+  font-family: var(--font-display);
+  font-size: 0.76rem;
+  color: var(--color-crimson-bright);
+  letter-spacing: 0.05em;
+}
+
+@media (max-width: 820px) {
+  .signal-main-row {
+    grid-template-columns: 1fr;
+  }
+
+  .signal-specs {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .signal-beacon,
+  .wave-bars span {
+    animation: none !important;
+  }
+}
+
 /* Respect des préférences d'accessibilité système */
 @media (prefers-reduced-motion: reduce) {
   body.degraded-mode,

@@ -354,4 +354,78 @@ document.addEventListener('DOMContentLoaded', () => {
     if (e.key === 'ArrowLeft') openLightbox(activeCardIndex - 1);
     if (e.key === 'ArrowRight') openLightbox(activeCardIndex + 1);
   });
+  
+// 7. Système d'alerte signal électromagnétique anormal
+  const signalAlertBox = document.getElementById('signalAlertBox');
+  const signalBadge = document.getElementById('signalClassificationBadge');
+  const signalModeBtn = document.getElementById('signalModeBtn');
+  const signalTitle = document.getElementById('signalAlertTitle');
+  const signalSummary = document.getElementById('signalAlertSummary');
+  const signalUpdatesList = document.getElementById('signalUpdatesList');
+
+  const SIGNAL_STATES = {
+    confidential: {
+      badge: 'CONFIDENTIEL',
+      button: 'Passer en PUBLIC',
+      pressed: 'false',
+      title: 'Détection signal électromagnétique anormal',
+      summary:
+        "Émission électromagnétique atypique captée en provenance de la Vallée d'Aurelia (secteur 7). Donnée maintenue sous accès restreint le temps de l'analyse spectrale."
+    },
+    public: {
+      badge: 'PUBLIC',
+      button: 'Repasser en CONFIDENTIEL',
+      pressed: 'true',
+      title: 'Communiqué officiel — Signal électromagnétique anormal (Vallée d’Aurelia)',
+      summary:
+        "La cellule SALOMAYA rend publics les relevés du signal électromagnétique détecté dans la Vallée d'Aurelia (secteur 7). L'équipage est informé et poursuit le suivi."
+    }
+  };
+
+  function setSignalClassification(mode) {
+    if (!signalAlertBox) return;
+    const state = SIGNAL_STATES[mode] || SIGNAL_STATES.confidential;
+    const isPublic = mode === 'public';
+
+    signalAlertBox.dataset.classification = isPublic ? 'public' : 'confidential';
+    signalAlertBox.classList.toggle('is-public', isPublic);
+    signalAlertBox.classList.toggle('is-confidential', !isPublic);
+
+    if (signalBadge) signalBadge.textContent = state.badge;
+    if (signalTitle) signalTitle.textContent = state.title;
+    if (signalSummary) signalSummary.textContent = state.summary;
+    if (signalModeBtn) {
+      signalModeBtn.textContent = state.button;
+      signalModeBtn.setAttribute('aria-pressed', state.pressed);
+    }
+  }
+
+  function addSignalUpdate(timestampLabel, message) {
+    if (!signalUpdatesList) return;
+    const li = document.createElement('li');
+    const timeSpan = document.createElement('span');
+    timeSpan.className = 'update-time';
+    timeSpan.textContent = timestampLabel;
+
+    const textSpan = document.createElement('span');
+    textSpan.className = 'update-text';
+    textSpan.textContent = message;
+
+    li.append(timeSpan, textSpan);
+    signalUpdatesList.prepend(li);
+  }
+
+  window.pushSignalUpdate = addSignalUpdate;
+
+  if (signalModeBtn && signalAlertBox) {
+    signalModeBtn.addEventListener('click', () => {
+      const current = signalAlertBox.dataset.classification || 'confidential';
+      const next = current === 'confidential' ? 'public' : 'confidential';
+      setSignalClassification(next);
+    });
+  }
+
+  if (signalAlertBox) {
+    setSignalClassification(signalAlertBox.dataset.classification || 'confidential');
+  }
 });
