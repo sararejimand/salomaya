@@ -60,6 +60,7 @@
           <li><a href="#apropos" class="nav-link">À propos de la cellule</a></li>
           <li><a href="#transmissions" class="nav-link">Transmissions</a></li>
           <li><a href="#galerie" class="nav-link">Galerie</a></li>
+          <li><a href="#eva-live" class="nav-link">Suivi EVA Direct</a></li>
         </ul>
       </nav>
     </div>
@@ -264,6 +265,122 @@
       </div>
     </div>
 
+    <!-- SECTION SUIVI EVA EN DIRECT (SECTEUR 7) -->
+  <section class="eva-section" id="eva-live" style="padding: 5rem 0; border-top: 1px solid rgba(246, 239, 240, 0.1);">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-kicker">OPÉRATION TERRAIN • KEPLER-452C</span>
+        <h2 class="section-title">Suivi <span class="text-accent">EVA en direct</span></h2>
+        <p class="section-lead">
+          Tableau de bord télémétrique de la sortie extravéhiculaire menée par Lt. A. Laurent et Spc. T. Wong dans le secteur 7 de la vallée d'Aurelia.
+        </p>
+      </div>
+
+      <!-- Barre de statut EVA -->
+      <div class="eva-status-bar" style="display: flex; flex-wrap: wrap; gap: 1rem; justify-content: space-between; align-items: center; padding: 1.25rem 1.5rem; background: rgba(174, 40, 49, 0.12); border: 1px solid #AE2831; border-radius: 12px; margin-bottom: 2rem;">
+        <div style="display: flex; align-items: center; gap: 0.75rem;">
+          <span class="pulse-dot" style="background: #AE2831;"></span>
+          <strong>STATUT EVA-01 : EN COURS</strong>
+        </div>
+        <div><strong>Équipe terrain :</strong> Lt. A. Laurent &amp; Spc. T. Wong</div>
+        <div><strong>Zone :</strong> Vallée d'Aurelia — Secteur 7</div>
+        <div><strong>Combinaisons :</strong> Nominal (O₂ 98 %)</div>
+      </div>
+
+      <!-- Grille principale : Carte Secteur 7 + Fil horodaté -->
+      <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 2rem; margin-bottom: 2.5rem;">
+        
+        <!-- Carte de localisation du Secteur 7 -->
+        <div class="pillar-card" style="display: flex; flex-direction: column; justify-content: space-between;">
+          <div>
+            <div class="pillar-header">
+              <span class="pillar-index">RADAR SECTEUR 7</span>
+              <span class="badge-tag">GPS ORBITAL</span>
+            </div>
+            <h3>Localisation de l'équipe EVA</h3>
+            <p style="margin-bottom: 1rem;">Progression vers la source de l'anomalie électromagnétique (distance : 200 m).</p>
+          </div>
+
+          <!-- Carte SVG vectorielle intégrée (aucune image externe requise) -->
+          <svg viewBox="0 0 400 240" style="width: 100%; height: auto; background: #0d0a0c; border: 1px solid rgba(246,239,240,0.15); border-radius: 8px;" role="img" aria-label="Carte topographique du secteur 7 montrant la position de l'équipe EVA et de la formation cristalline">
+            <!-- Grille -->
+            <g stroke="rgba(246,239,240,0.08)" stroke-width="1">
+              <line x1="0" y1="60" x2="400" y2="60" />
+              <line x1="0" y1="120" x2="400" y2="120" />
+              <line x1="0" y1="180" x2="400" y2="180" />
+              <line x1="100" y1="0" x2="100" y2="240" />
+              <line x1="200" y1="0" x2="200" y2="240" />
+              <line x1="300" y1="0" x2="300" y2="240" />
+            </g>
+            <!-- Courbes topographiques Vallée d'Aurelia -->
+            <path d="M20,200 Q120,140 210,170 T380,110" fill="none" stroke="rgba(246,239,240,0.2)" stroke-width="1.5" />
+            <path d="M10,160 Q140,90 240,130 T390,60" fill="none" stroke="rgba(246,239,240,0.15)" stroke-width="1" />
+            <!-- Trajet EVA -->
+            <line x1="95" y1="175" x2="275" y2="85" stroke="#AE2831" stroke-width="2" stroke-dasharray="5,5" />
+            <!-- Point Atterrisseur / Équipe EVA -->
+            <circle cx="95" cy="175" r="6" fill="#F6EFF0" />
+            <text x="55" y="198" fill="#F6EFF0" font-size="11" font-family="Space Grotesk, sans-serif">Équipe Laurent/Wong</text>
+            <!-- Point Formation Cristalline (Cible) -->
+            <circle cx="275" cy="85" r="16" fill="rgba(174,40,49,0.25)" stroke="#AE2831" stroke-width="1.5" />
+            <circle cx="275" cy="85" r="5" fill="#AE2831" />
+            <text x="210" y="60" fill="#F6EFF0" font-size="11" font-weight="bold" font-family="Space Grotesk, sans-serif">Anomalie cristalline (3m)</text>
+          </svg>
+        </div>
+
+        <!-- Fil de mises à jour horodaté -->
+        <div class="pillar-card">
+          <div class="pillar-header">
+            <span class="pillar-index">JOURNAL TEMPS RÉEL</span>
+            <span class="badge-tag">FLUX AUDIO / DATA</span>
+          </div>
+          <h3>Mises à jour de la sortie</h3>
+
+          <div style="display: flex; flex-direction: column; gap: 1rem; margin-top: 1rem;">
+            <div style="border-left: 3px solid #AE2831; padding-left: 1rem;">
+              <time style="font-size: 0.85rem; opacity: 0.75;">04/12/2079 • 10:49 UTC</time>
+              <h4 style="margin: 0.2rem 0;">Observation d'une formation cristalline</h4>
+              <p style="font-size: 0.95rem; margin: 0;">Structure translucide d'environ 3 mètres de hauteur identifiée au centre du secteur 7. Émission d'une pulsation lumineuse faible et régulière.</p>
+            </div>
+
+            <div style="border-left: 3px solid rgba(246,239,240,0.3); padding-left: 1rem;">
+              <time style="font-size: 0.85rem; opacity: 0.75;">04/12/2079 • 10:42 UTC</time>
+              <h4 style="margin: 0.2rem 0;">Détection d'un reflet non rocheux à 200 m</h4>
+              <p style="font-size: 0.95rem; margin: 0;">Progression sur sol stable. Visibilité correcte dans la vallée d'Aurelia.</p>
+            </div>
+
+            <div style="border-left: 3px solid rgba(246,239,240,0.3); padding-left: 1rem;">
+              <time style="font-size: 0.85rem; opacity: 0.75;">04/12/2079 • 10:30 UTC</time>
+              <h4 style="margin: 0.2rem 0;">Déploiement de l'équipe EVA</h4>
+              <p style="font-size: 0.95rem; margin: 0;">Lt. A. Laurent et Spc. T. Wong entament l'approche du secteur 7 pour investigation télémétrique.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Suivi direct d'Eva -->
+      <div class="pillar-card">
+        <div class="pillar-header">
+          <span class="pillar-index">CAPTURES &amp; RELEVÉS TERRAIN</span>
+          <span class="badge-tag">MISE À JOUR CONTINUE</span>
+        </div>
+        <h3>Données télémétriques et aperçus visuels du Secteur 7</h3>
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 1rem; margin-top: 1rem;">
+          <div style="padding: 1rem; background: rgba(246,239,240,0.04); border-radius: 8px; border: 1px solid rgba(246,239,240,0.1);">
+            <strong>Relevé #01 — Structure</strong>
+            <p style="font-size: 0.9rem; margin: 0.4rem 0 0;">Formation cristalline translucide • Hauteur estimée : ~3,0 m • Réflexion optique élevée.</p>
+          </div>
+          <div style="padding: 1rem; background: rgba(246,239,240,0.04); border-radius: 8px; border: 1px solid rgba(246,239,240,0.1);">
+            <strong>Relevé #02 — Activité</strong>
+            <p style="font-size: 0.9rem; margin: 0.4rem 0 0;">Pulsation lumineuse périodique faible • Corrélation en cours avec le signal électromagnétique de 3 min 42 s.</p>
+          </div>
+          <div style="padding: 1rem; background: rgba(246,239,240,0.04); border-radius: 8px; border: 1px dashed rgba(174,40,49,0.6);">
+            <strong>Flux image haute résolution</strong>
+            <p style="font-size: 0.9rem; margin: 0.4rem 0 0;">En attente de transmission complète depuis la caméra combinée de Lt. Laurent (transfert en cours).</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
   <!-- FOOTER AVEC CRÉDITS -->
   <footer class="site-footer">
     <div class="container footer-grid">
