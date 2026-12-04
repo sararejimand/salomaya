@@ -428,4 +428,149 @@ document.addEventListener('DOMContentLoaded', () => {
   if (signalAlertBox) {
     setSignalClassification(signalAlertBox.dataset.classification || 'confidential');
   }
+
+  // 8. Décodeur interactif de séquence
+  const sequenceStream = document.getElementById('sequenceStream');
+  const decoderStepBtn = document.getElementById('decoderStepBtn');
+  const decoderAutoBtn = document.getElementById('decoderAutoBtn');
+  const decoderResetBtn = document.getElementById('decoderResetBtn');
+  const decoderStepLabel = document.getElementById('decoderStepLabel');
+  const decoderProgressText = document.getElementById('decoderProgressText');
+  const decoderStageNote = document.getElementById('decoderStageNote');
+  const decoderHypothesis = document.getElementById('decoderHypothesis');
+
+  const SEQUENCE_BLOCKS = [
+    { raw: '0x47-A1', decoded: 'ÉCOUTE',  step: 1 },
+    { raw: '0x47-B4', decoded: 'SECTEUR', step: 1 },
+    { raw: '0x04-C2', decoded: 'SEPT',    step: 2 },
+    { raw: '0x04-D9', decoded: 'RÉPONSE', step: 2 },
+    { raw: '0x07-E3', decoded: 'REÇUE',   step: 3 },
+    { raw: '0x07-F8', decoded: 'VOIX',    step: 3 },
+    { raw: '0x99-G1', decoded: 'HUM.',    step: 4 },
+    { raw: '0x99-H5', decoded: 'ATTENTE', step: 4 }
+  ];
+
+  const DECODER_STEPS = [
+    {
+      label: 'ÉTAPE 0 / 4 — SÉQUENCE BRUTE (4,7 s)',
+      progress: '0 % décodé',
+      note: "Signal brut capté sur le cycle de 4,7 s : répétition harmonique non naturelle détectée dans la structure cristalline du secteur 7.",
+      hypothesis: "Hypothèse initiale (Protocole NOVA) : un motif récurrent est présent, mais aucune signification ne peut être affirmée avant isolation des blocs.",
+      buttonText: "Décoder l'étape suivante"
+    },
+    {
+      label: 'ÉTAPE 1 / 4 — ISOLATION DU MOTIF DE BASE',
+      progress: '25 % décodé',
+      note: "Extraction des deux premiers paquets récurrents (0x47-A1 / 0x47-B4), corrélés à l'accélération du cycle de 47 s vers 4,7 s.",
+      hypothesis: "Hypothèse (Protocole NOVA) : le motif pourrait marquer une ouverture d'écoute ou un appel de synchronisation, sans certitude établie.",
+      buttonText: "Poursuivre le décodage (2/4)"
+    },
+    {
+      label: 'ÉTAPE 2 / 4 — CORRÉLATION STRUCTURALE',
+      progress: '50 % décodé',
+      note: "Alignement des paquets 0x04-C2 / 0x04-D9 avec les mesures électromagnétiques décuplées relevées par le Dr. Patel et le Lt. Laurent.",
+      hypothesis: "Hypothèse (Protocole NOVA) : la séquence évoquerait une réaction liée au secteur 7, à traiter strictement comme une piste d'analyse.",
+      buttonText: "Poursuivre le décodage (3/4)"
+    },
+    {
+      label: 'ÉTAPE 3 / 4 — SYNCHRONISATION DES HARMONIQUES',
+      progress: '75 % décodé',
+      note: "Mise en évidence d'un écho structuré sur les blocs 0x07-E3 / 0x07-F8, en lien avec la transmission de la Cdt. Ripley.",
+      hypothesis: "Hypothèse (Protocole NOVA) : un signal structuré semble répondre à l'observation, mais son origine et son intention restent hypothétiques.",
+      buttonText: 'Révéler la synthèse finale (4/4)'
+    },
+    {
+      label: 'ÉTAPE 4 / 4 — SYNTHÈSE DE SÉQUENCE (HYPOTHÈSE NOVA)',
+      progress: '100 % décodé',
+      note: "Séquence complète assemblée : « ÉCOUTE SECTEUR SEPT — RÉPONSE REÇUE — VOIX HUM. ATTENTE ». La décision sur la réponse humaine demeure ouverte.",
+      hypothesis: "Conclusion prudente (Protocole NOVA) : cette lecture reste une hypothèse issue du décodage de la séquence ; aucune certitude absolue n'est déclarée.",
+      buttonText: 'Séquence décodée'
+    }
+  ];
+
+  let decoderStep = 0;
+  let autoDecoderTimer = null;
+
+  function stopAutoDecoder() {
+    if (autoDecoderTimer) {
+      clearInterval(autoDecoderTimer);
+      autoDecoderTimer = null;
+    }
+    if (decoderAutoBtn) {
+      decoderAutoBtn.textContent = 'Lecture auto (4,7 s)';
+    }
+  }
+
+  function renderDecoder() {
+    if (!sequenceStream) return;
+    const info = DECODER_STEPS[decoderStep] || DECODER_STEPS[0];
+
+    sequenceStream.innerHTML = SEQUENCE_BLOCKS.map((blk) => {
+      const isDecoded = decoderStep >= blk.step;
+      return `
+        <div class="seq-token is-pulse ${isDecoded ? 'is-decoded' : ''}">
+          <span class="seq-raw">${blk.raw}</span>
+          <span class="seq-decoded">${isDecoded ? blk.decoded : '••••'}</span>
+        </div>
+      `;
+    }).join('');
+
+    if (decoderStepLabel) decoderStepLabel.textContent = info.label;
+    if (decoderProgressText) decoderProgressText.textContent = info.progress;
+    if (decoderStageNote) decoderStageNote.textContent = info.note;
+    if (decoderHypothesis) decoderHypothesis.textContent = info.hypothesis;
+    if (decoderStepBtn) {
+      decoderStepBtn.textContent = info.buttonText;
+      decoderStepBtn.disabled = decoderStep >= DECODER_STEPS.length - 1;
+    }
+  }
+
+  function advanceDecoderStep() {
+    if (decoderStep < DECODER_STEPS.length - 1) {
+      decoderStep += 1;
+      renderDecoder();
+    } else {
+      stopAutoDecoder();
+    }
+  }
+
+  if (decoderStepBtn) {
+    decoderStepBtn.addEventListener('click', () => {
+      stopAutoDecoder();
+      advanceDecoderStep();
+    });
+  }
+
+  if (decoderAutoBtn) {
+    decoderAutoBtn.addEventListener('click', () => {
+      if (autoDecoderTimer) {
+        stopAutoDecoder();
+        return;
+      }
+      if (decoderStep >= DECODER_STEPS.length - 1) {
+        decoderStep = 0;
+        renderDecoder();
+      }
+      decoderAutoBtn.textContent = 'Arrêter la lecture auto';
+      autoDecoderTimer = setInterval(() => {
+        if (decoderStep < DECODER_STEPS.length - 1) {
+          advanceDecoderStep();
+        } else {
+          stopAutoDecoder();
+        }
+      }, 4700);
+    });
+  }
+
+  if (decoderResetBtn) {
+    decoderResetBtn.addEventListener('click', () => {
+      stopAutoDecoder();
+      decoderStep = 0;
+      renderDecoder();
+    });
+  }
+
+  renderDecoder();
+
+
 });
