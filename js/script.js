@@ -9,7 +9,7 @@ document.addEventListener('DOMContentLoaded', () => {
       navToggle.setAttribute('aria-expanded', String(isOpen));
     });
 
-    mainNav.querySelectorAll('a').forEach(link => {
+    mainNav.querySelectorAll('a').forEach((link) => {
       link.addEventListener('click', () => {
         mainNav.classList.remove('open');
         navToggle.setAttribute('aria-expanded', 'false');
@@ -167,7 +167,6 @@ document.addEventListener('DOMContentLoaded', () => {
       target.classList.add('corrupted-flash');
       target.textContent = scrambleString(originalText);
 
-      // Rétablit immédiatement le vrai texte après 260 ms pour garantir la lisibilité
       setTimeout(() => {
         target.textContent = originalText;
         target.classList.remove('corrupted-flash');
@@ -217,7 +216,6 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   }
 
-  // Initialisation selon la classe présente sur <body>
   updateDegradedUI(document.body.classList.contains('degraded-mode'));
 
   // 6. Slider Galerie & Lightbox
@@ -354,11 +352,8 @@ document.addEventListener('DOMContentLoaded', () => {
     if (e.key === 'ArrowLeft') openLightbox(activeCardIndex - 1);
     if (e.key === 'ArrowRight') openLightbox(activeCardIndex + 1);
   });
-});
 
-
-
-//Carte interactive Eva
+  // 7. Carte interactive EVA
   const poiData = {
     1: {
       cx: 65,
@@ -403,8 +398,8 @@ document.addEventListener('DOMContentLoaded', () => {
       if (!info || !poiTitle) return;
 
       poiTitle.textContent = info.title;
-      poiTime.textContent = info.time;
-      poiDesc.textContent = info.desc;
+      if (poiTime) poiTime.textContent = info.time;
+      if (poiDesc) poiDesc.textContent = info.desc;
 
       if (activeMarker) {
         const dx = info.cx - 365;
@@ -421,8 +416,8 @@ document.addEventListener('DOMContentLoaded', () => {
       }
     });
   });
-  
-// 7. Système d'alerte signal électromagnétique anormal
+
+  // 8. Système d'alerte signal électromagnétique anormal
   const signalAlertBox = document.getElementById('signalAlertBox');
   const signalBadge = document.getElementById('signalClassificationBadge');
   const signalModeBtn = document.getElementById('signalModeBtn');
@@ -496,7 +491,7 @@ document.addEventListener('DOMContentLoaded', () => {
     setSignalClassification(signalAlertBox.dataset.classification || 'confidential');
   }
 
-  // 8. Décodeur interactif de séquence
+  // 9. Décodeur interactif de séquence
   const sequenceStream = document.getElementById('sequenceStream');
   const decoderStepBtn = document.getElementById('decoderStepBtn');
   const decoderAutoBtn = document.getElementById('decoderAutoBtn');
@@ -638,6 +633,4 @@ document.addEventListener('DOMContentLoaded', () => {
   }
 
   renderDecoder();
-
-
 });
