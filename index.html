@@ -301,33 +301,69 @@
             <p style="margin-bottom: 1rem;">Progression vers la source de l'anomalie électromagnétique (distance : 200 m).</p>
           </div>
 
-          <!-- Carte SVG vectorielle intégrée (aucune image externe requise) -->
-          <svg viewBox="0 0 400 240" style="width: 100%; height: auto; background: #0d0a0c; border: 1px solid rgba(246,239,240,0.15); border-radius: 8px;" role="img" aria-label="Carte topographique du secteur 7 montrant la position de l'équipe EVA et de la formation cristalline">
-            <!-- Grille -->
-            <g stroke="rgba(246,239,240,0.08)" stroke-width="1">
-              <line x1="0" y1="60" x2="400" y2="60" />
-              <line x1="0" y1="120" x2="400" y2="120" />
-              <line x1="0" y1="180" x2="400" y2="180" />
-              <line x1="100" y1="0" x2="100" y2="240" />
-              <line x1="200" y1="0" x2="200" y2="240" />
-              <line x1="300" y1="0" x2="300" y2="240" />
+          <!-- CARTE INTERACTIVE DU SECTEUR 7 (EVT08-D) -->
+        <div class="eva-map-container" style="display: flex; flex-direction: column; gap: 1rem;">
+          <svg id="evaInteractiveMap" viewBox="0 0 460 280" style="width: 100%; height: auto; background: #0d0a0c; border: 1px solid rgba(246,239,240,0.2); border-radius: 10px;" role="img" aria-label="Carte interactive du secteur 7 de la vallée d'Aurelia">
+            <g stroke="rgba(246,239,240,0.07)" stroke-width="1">
+              <line x1="0" y1="70" x2="460" y2="70" />
+              <line x1="0" y1="140" x2="460" y2="140" />
+              <line x1="0" y1="210" x2="460" y2="210" />
+              <line x1="115" y1="0" x2="115" y2="280" />
+              <line x1="230" y1="0" x2="230" y2="280" />
+              <line x1="345" y1="0" x2="345" y2="280" />
             </g>
-            <!-- Courbes topographiques Vallée d'Aurelia -->
-            <path d="M20,200 Q120,140 210,170 T380,110" fill="none" stroke="rgba(246,239,240,0.2)" stroke-width="1.5" />
-            <path d="M10,160 Q140,90 240,130 T390,60" fill="none" stroke="rgba(246,239,240,0.15)" stroke-width="1" />
-            <!-- Trajet EVA -->
-            <line x1="95" y1="175" x2="275" y2="85" stroke="#AE2831" stroke-width="2" stroke-dasharray="5,5" />
-            <!-- Point Atterrisseur / Équipe EVA -->
-            <circle cx="95" cy="175" r="6" fill="#F6EFF0" />
-            <text x="55" y="198" fill="#F6EFF0" font-size="11" font-family="Space Grotesk, sans-serif">Équipe Laurent/Wong</text>
-            <!-- Point Formation Cristalline (Cible) -->
-            <circle cx="275" cy="85" r="16" fill="rgba(174,40,49,0.25)" stroke="#AE2831" stroke-width="1.5" />
-            <circle cx="275" cy="85" r="5" fill="#AE2831" />
-            <text x="210" y="60" fill="#F6EFF0" font-size="11" font-weight="bold" font-family="Space Grotesk, sans-serif">Anomalie cristalline (3m)</text>
+
+            <path d="M15,240 Q130,175 240,205 T445,130" fill="none" stroke="rgba(246,239,240,0.18)" stroke-width="1.5" />
+            <path d="M10,185 Q150,115 270,150 T450,70" fill="none" stroke="rgba(246,239,240,0.12)" stroke-width="1" />
+            <path d="M40,95 Q180,45 310,80 T440,25" fill="none" stroke="rgba(246,239,240,0.08)" stroke-width="1" />
+
+            <polyline points="65,225 165,185 265,140 365,85" fill="none" stroke="#AE2831" stroke-width="2.5" stroke-dasharray="6,4" />
+
+            <g class="map-poi" data-step="1" tabindex="0" style="cursor: pointer; outline: none;">
+              <circle cx="65" cy="225" r="14" fill="transparent" />
+              <circle cx="65" cy="225" r="6" fill="#F6EFF0" />
+              <text x="40" y="248" fill="#F6EFF0" font-size="10" font-family="Space Grotesk, sans-serif">01 • Sas EVA</text>
+            </g>
+
+            <g class="map-poi" data-step="2" tabindex="0" style="cursor: pointer; outline: none;">
+              <circle cx="165" cy="185" r="14" fill="transparent" />
+              <circle cx="165" cy="185" r="6" fill="#F6EFF0" />
+              <text x="135" y="208" fill="#F6EFF0" font-size="10" font-family="Space Grotesk, sans-serif">02 • Strates</text>
+            </g>
+
+            <g class="map-poi" data-step="3" tabindex="0" style="cursor: pointer; outline: none;">
+              <circle cx="265" cy="140" r="14" fill="transparent" />
+              <circle cx="265" cy="140" r="6" fill="#F6EFF0" />
+              <text x="230" y="163" fill="#F6EFF0" font-size="10" font-family="Space Grotesk, sans-serif">03 • Reflet 200m</text>
+            </g>
+
+            <g class="map-poi" data-step="4" tabindex="0" style="cursor: pointer; outline: none;">
+              <circle cx="365" cy="85" r="14" fill="transparent" />
+              <circle cx="365" cy="85" r="6" fill="#F6EFF0" />
+              <text x="330" y="108" fill="#F6EFF0" font-size="10" font-family="Space Grotesk, sans-serif">04 • Anomalie</text>
+            </g>
+
+            <g id="activeMarker" style="pointer-events: none; transition: transform 0.35s ease;">
+              <circle cx="365" cy="85" r="18" fill="rgba(174,40,49,0.28)" stroke="#AE2831" stroke-width="1.5">
+                <animate attributeName="r" values="12;20;12" dur="2s" repeatCount="indefinite" />
+              </circle>
+              <circle cx="365" cy="85" r="7" fill="#AE2831" stroke="#F6EFF0" stroke-width="1.5" />
+              <text x="295" y="58" fill="#F6EFF0" font-size="11" font-weight="bold" font-family="Space Grotesk, sans-serif">POSITION SÉLECTIONNÉE</text>
+            </g>
           </svg>
+
+            <div id="poiDetailsBox" style="padding: 1rem 1.25rem; background: rgba(246,239,240,0.05); border-left: 3px solid #AE2831; border-radius: 6px;">
+              <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.35rem;">
+                <strong id="poiTitle" style="color: #F6EFF0;">Étape 04 — Formation cristalline (Position actuelle)</strong>
+                <span id="poiTime" class="badge-tag">10:49 UTC</span>
+              </div>
+              <p id="poiDesc" style="margin: 0; font-size: 0.92rem; opacity: 0.9;">
+                Observation directe par Lt. Laurent et Spc. Wong : structure translucide de ~3 mètres émettant une pulsation lumineuse faible et régulière au centre du secteur 7.
+              </p>
+            </div>
+          </div>
         </div>
 
-        <!-- Fil de mises à jour horodaté -->
         <div class="pillar-card">
           <div class="pillar-header">
             <span class="pillar-index">JOURNAL TEMPS RÉEL</span>
@@ -357,7 +393,6 @@
         </div>
       </div>
 
-      <!-- Suivi direct d'Eva -->
       <div class="pillar-card">
         <div class="pillar-header">
           <span class="pillar-index">CAPTURES &amp; RELEVÉS TERRAIN</span>
